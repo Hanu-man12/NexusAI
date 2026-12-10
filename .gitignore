@@ -23,3 +23,11 @@ android/local.properties
 # Large binary assets — APKs are hosted on S3, not committed
 *.apk
 *.aab
+
+# Build log files
+*.txt
+build_out.txt
+g_err.txt
+g_out.txt
+gradle*.txt
+sync_out.txt
