@@ -6,7 +6,12 @@ import { ThemeProvider } from './contexts/ThemeContext'
 import { AuthProvider } from './contexts/AuthContext'
 import { ToastProvider } from './contexts/ToastContext'
 import { ConversationsProvider } from './contexts/ConversationsContext'
+import { hideSplash } from './platform/capacitor'
 import './index.css'
+
+// Hide the native splash screen once React is mounted.
+// On web this is a no-op.
+void hideSplash()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

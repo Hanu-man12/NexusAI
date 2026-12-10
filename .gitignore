@@ -5,3 +5,21 @@ dist
 *.local
 .DS_Store
 *.tsbuildinfo
+
+# Android signing — NEVER commit these
+android/keystore.properties
+android/*.jks
+android/*.keystore
+*.jks
+*.keystore
+
+# Android build outputs
+android/.gradle
+android/build
+android/app/build
+android/app/release
+android/local.properties
+
+# Large binary assets — APKs are hosted on S3, not committed
+*.apk
+*.aab

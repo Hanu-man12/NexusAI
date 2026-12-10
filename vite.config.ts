@@ -10,4 +10,17 @@ export default defineConfig({
   resolve: {
     alias: { '@': srcDir },
   },
+  build: {
+    /**
+     * Use './' relative base so the bundled Capacitor Android WebView can
+     * load assets from the app bundle directory (file:///android_asset/...).
+     * On web / Vite preview this has no negative effect.
+     */
+    outDir: 'dist',
+  },
+  /**
+   * When CAPACITOR=true the base is set to './' for the Android bundled build.
+   * Normal web build uses '/' (default) so dev server and hosted site work correctly.
+   */
+  base: process.env.CAPACITOR === 'true' ? './' : '/',
 })

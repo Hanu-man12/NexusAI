@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { storage } from '@/services/storage.service'
+import { applyStatusBarTheme } from '@/platform/capacitor'
 
 type Theme = 'dark' | 'light'
 
@@ -31,6 +32,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     storage.set('theme', theme)
+    void applyStatusBarTheme(theme === 'dark')
   }, [theme])
 
   const setTheme = useCallback((t: Theme) => setThemeState(t), [])

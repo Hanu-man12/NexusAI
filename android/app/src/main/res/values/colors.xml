@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- NEXUS AI brand colours -->
+    <color name="colorPrimary">#4F46E5</color>
+    <color name="colorPrimaryDark">#4338CA</color>
+    <color name="colorAccent">#818CF8</color>
+
+    <!-- Dark-mode splash / status bar background -->
+    <color name="nexusDarkBg">#0B0D14</color>
+    <!-- Light-mode background -->
+    <color name="nexusLightBg">#F6F7F9</color>
+</resources>

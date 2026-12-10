@@ -16,6 +16,7 @@ import {
   IconBuilding,
   IconSparkle,
   IconCheck,
+  IconDownload,
 } from '@/components/common/Icons'
 
 const CAPABILITIES = [
@@ -81,6 +82,13 @@ export function Landing() {
                 {n.label}
               </a>
             ))}
+            <Link
+              to="/get-app"
+              className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent transition-base hover:bg-accent hover:text-white"
+            >
+              <IconDownload className="h-3.5 w-3.5" />
+              Get the App
+            </Link>
           </nav>
           <div className="flex items-center gap-3">
             <ThemeToggle />
@@ -350,6 +358,7 @@ export function Landing() {
                 links={[
                   ['Sign In', '/signin'],
                   ['Get Started', '/signup'],
+                  ['Get the App', '/get-app'],
                 ]}
               />
               <FooterCol

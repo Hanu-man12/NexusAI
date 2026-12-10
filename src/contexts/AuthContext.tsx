@@ -12,6 +12,7 @@ import { localSession } from '@/services/auth.service'
 import { authService, organisationService } from '@/api/services'
 import { ApiError, API_CONFIGURED } from '@/api/http'
 import { uid } from '@/utils/id'
+import { addNetworkListener, getNetworkStatus } from '@/platform/capacitor'
 
 interface JoinOrgResult {
   ok: boolean
@@ -60,14 +61,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isOnline, setIsOnline] = useState<boolean>(() => navigator.onLine)
 
   useEffect(() => {
-    const on = () => setIsOnline(true)
-    const off = () => setIsOnline(false)
-    window.addEventListener('online', on)
-    window.addEventListener('offline', off)
-    return () => {
-      window.removeEventListener('online', on)
-      window.removeEventListener('offline', off)
-    }
+    // Use Capacitor Network plugin on Android; fall back to browser events on web.
+    void getNetworkStatus().then(({ connected }) => setIsOnline(connected))
+    const remove = addNetworkListener((connected) => setIsOnline(connected))
+    return remove
   }, [])
 
   const setMode = useCallback((m: AppMode) => {

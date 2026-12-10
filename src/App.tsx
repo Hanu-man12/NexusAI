@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { Landing } from '@/pages/landing/Landing'
+import { GetApp } from '@/pages/get-app/GetApp'
 import { SignIn } from '@/pages/auth/SignIn'
 import { SignUp } from '@/pages/auth/SignUp'
 import { Onboarding } from '@/pages/onboarding/Onboarding'
@@ -32,6 +33,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
+      <Route path="/get-app" element={<GetApp />} />
       <Route
         path="/signin"
         element={
