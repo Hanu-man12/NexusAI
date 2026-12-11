@@ -31,3 +31,8 @@ g_err.txt
 g_out.txt
 gradle*.txt
 sync_out.txt
+
+# APK downloads — hosted separately, not in git
+public/downloads/*.apk
+dist/downloads/
+

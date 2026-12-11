@@ -15,47 +15,31 @@ android {
         applicationId "com.nexusai.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-
-        // versionCode must be incremented for every release submitted.
-        // versionName is the human-readable release string shown in the app.
         versionCode 1
         versionName "1.0.0"
-
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-
         aaptOptions {
-            // Keep web assets intact (dots, special chars used by Vite output)
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
 
-    // ---------------------------------------------------------------------------
-    // Signing configuration
-    //
-    // Release signing keys are NEVER committed to source control.
-    // Store them in a local keystore file and reference through gradle.properties
-    // or environment variables only.
-    //
-    // Create android/keystore.properties (gitignored) with:
-    //   storeFile=../nexusai-release.jks
-    //   storePassword=YOUR_STORE_PASSWORD
-    //   keyAlias=nexusai
-    //   keyPassword=YOUR_KEY_PASSWORD
-    //
-    // Then uncomment the signingConfigs block below.
-    // ---------------------------------------------------------------------------
-    //
-    // signingConfigs {
-    //     release {
-    //         def keystorePropertiesFile = rootProject.file("keystore.properties")
-    //         def keystoreProperties = new Properties()
-    //         keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
-    //         storeFile file(keystoreProperties['storeFile'])
-    //         storePassword keystoreProperties['storePassword']
-    //         keyAlias keystoreProperties['keyAlias']
-    //         keyPassword keystoreProperties['keyPassword']
-    //     }
-    // }
+    // Load signing config from keystore.properties
+    def keystorePropertiesFile = rootProject.file("keystore.properties")
+    def keystoreProperties = new Properties()
+    if (keystorePropertiesFile.exists()) {
+        keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
+    }
 
     buildTypes {
         debug {
@@ -64,9 +48,11 @@ android {
             debuggable true
         }
         release {
-            minifyEnabled true
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            // signingConfig signingConfigs.release  // uncomment after keystore setup
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }
