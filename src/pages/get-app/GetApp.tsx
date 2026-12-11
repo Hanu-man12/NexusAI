@@ -4,6 +4,7 @@ import { ThemeToggle } from '@/components/common/ThemeToggle'
 import { Badge } from '@/components/common/Badge'
 import { Card } from '@/components/common/Card'
 import { APP_RELEASE } from '@/config/release'
+import { isBrowserPlatform } from '@/platform/capacitor'
 import {
   IconDownload,
   IconShield,
@@ -13,6 +14,7 @@ import {
   IconDocument,
   IconChart,
   IconDomain,
+  IconChevronLeft,
 } from '@/components/common/Icons'
 
 /**
@@ -46,14 +48,37 @@ export function GetApp() {
   const rel = APP_RELEASE
   const isAvailable = rel.availabilityStatus === 'available' && !!rel.apkUrl
 
+  // This page is only reachable from the browser. If somehow loaded inside
+  // a native shell, the router guard in AppLayout handles it, but we also
+  // apply the same check here defensively.
+  if (!isBrowserPlatform) return null
+
   return (
     <div className="min-h-dvh bg-bg">
 
       {/* ── Navbar ──────────────────────────────────────────── */}
       <header className="sticky top-0 z-40 border-b border-border-subtle bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" aria-label="NEXUS AI home"><Logo /></Link>
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
+
+          {/* Back to Home */}
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-fg-muted transition-base hover:bg-surface-2 hover:text-fg"
+            aria-label="Back to home"
+          >
+            <IconChevronLeft className="h-4 w-4" />
+            <span className="hidden sm:inline">Back to Home</span>
+          </Link>
+
+          <span className="text-border-subtle hidden text-fg-subtle sm:inline" aria-hidden="true">/</span>
+
+          <Link to="/" aria-label="NEXUS AI home" className="shrink-0">
+            <Logo size="sm" />
+          </Link>
+
+          <span className="hidden text-sm font-medium text-fg-muted sm:inline">Get the App</span>
+
+          <div className="ml-auto flex items-center gap-2">
             <ThemeToggle />
             <Link to="/signin" className="hidden text-sm font-medium text-fg-muted hover:text-fg sm:block">
               Sign In

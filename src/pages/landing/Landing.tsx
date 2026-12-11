@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Logo } from '@/components/common/Logo'
 import { Button } from '@/components/common/Button'
 import { ThemeToggle } from '@/components/common/ThemeToggle'
 import { Badge } from '@/components/common/Badge'
+import { isBrowserPlatform } from '@/platform/capacitor'
 import {
   IconChat,
   IconDocument,
@@ -17,6 +19,8 @@ import {
   IconSparkle,
   IconCheck,
   IconDownload,
+  IconMenu,
+  IconX,
 } from '@/components/common/Icons'
 
 const CAPABILITIES = [
@@ -64,33 +68,47 @@ const NAV = [
 ]
 
 export function Landing() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
   return (
     <div className="min-h-dvh bg-bg">
-      {/* Navigation */}
+      {/* ── Navigation ───────────────────────────────────────── */}
       <header className="sticky top-0 z-40 border-b border-border-subtle bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" aria-label="NEXUS AI home">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
+
+          {/* Logo — always visible */}
+          <Link to="/" aria-label="NEXUS AI home" className="shrink-0">
             <Logo />
           </Link>
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+
+          {/* Desktop nav links — hidden on mobile */}
+          <nav className="ml-6 hidden items-center gap-6 md:flex" aria-label="Main">
             {NAV.map((n) => (
               <a
                 key={n.href}
                 href={n.href}
-                className="text-sm font-medium text-fg-muted transition-base hover:text-fg"
+                className="whitespace-nowrap text-sm font-medium text-fg-muted transition-base hover:text-fg"
               >
                 {n.label}
               </a>
             ))}
-            <Link
-              to="/get-app"
-              className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent transition-base hover:bg-accent hover:text-white"
-            >
-              <IconDownload className="h-3.5 w-3.5" />
-              Get the App
-            </Link>
+            {/* Get the App — only in browser, never in native apps */}
+            {isBrowserPlatform && (
+              <Link
+                to="/get-app"
+                className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent transition-base hover:bg-accent hover:text-white"
+              >
+                <IconDownload className="h-3.5 w-3.5" />
+                Get the App
+              </Link>
+            )}
           </nav>
-          <div className="flex items-center gap-3">
+
+          {/* Spacer */}
+          <div className="flex-1" />
+
+          {/* Desktop right-side actions */}
+          <div className="hidden items-center gap-2 md:flex">
             <ThemeToggle />
             <Link to="/signin">
               <Button variant="ghost" size="sm">Sign In</Button>
@@ -99,7 +117,60 @@ export function Landing() {
               <Button size="sm">Get Started</Button>
             </Link>
           </div>
+
+          {/* Mobile: theme toggle + hamburger */}
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((o) => !o)}
+              className="grid h-9 w-9 place-items-center rounded-lg border border-border-subtle bg-surface-2 text-fg-muted transition-base hover:text-fg"
+            >
+              {mobileMenuOpen
+                ? <IconX className="h-5 w-5" />
+                : <IconMenu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile drawer */}
+        {mobileMenuOpen && (
+          <div className="border-t border-border-subtle bg-surface/98 pb-4 md:hidden">
+            <nav className="flex flex-col px-4 pt-3" aria-label="Mobile main">
+              {NAV.map((n) => (
+                <a
+                  key={n.href}
+                  href={n.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="border-b border-border-subtle py-3 text-sm font-medium text-fg-muted transition-base hover:text-fg"
+                >
+                  {n.label}
+                </a>
+              ))}
+              {/* Get the App — only in browser */}
+              {isBrowserPlatform && (
+                <Link
+                  to="/get-app"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 border-b border-border-subtle py-3 text-sm font-medium text-accent"
+                >
+                  <IconDownload className="h-4 w-4" />
+                  Get the App
+                </Link>
+              )}
+              <div className="mt-4 flex flex-col gap-2">
+                <Link to="/signin" onClick={() => setMobileMenuOpen(false)}>
+                  <Button variant="secondary" className="w-full">Sign In</Button>
+                </Link>
+                <Link to="/signup" onClick={() => setMobileMenuOpen(false)}>
+                  <Button className="w-full">Get Started</Button>
+                </Link>
+              </div>
+            </nav>
+          </div>
+        )}
       </header>
 
       {/* Hero */}

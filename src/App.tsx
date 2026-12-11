@@ -13,6 +13,7 @@ import { Sync } from '@/pages/sync/Sync'
 import { Settings } from '@/pages/settings/Settings'
 import { Organisation } from '@/pages/organisation/Organisation'
 import { useAuth } from '@/contexts/AuthContext'
+import { isBrowserPlatform } from '@/platform/capacitor'
 
 function PublicOnly({ children }: { children: React.ReactNode }) {
   const { user } = useAuth()
@@ -33,7 +34,18 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
-      <Route path="/get-app" element={<GetApp />} />
+
+      {/*
+       * /get-app is a browser-only route.
+       * On native platforms (Android, iOS, future desktop apps) this path
+       * redirects to home — the GetApp component also returns null defensively,
+       * but the redirect here prevents any flash of content.
+       */}
+      <Route
+        path="/get-app"
+        element={isBrowserPlatform ? <GetApp /> : <Navigate to="/" replace />}
+      />
+
       <Route
         path="/signin"
         element={

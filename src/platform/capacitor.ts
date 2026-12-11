@@ -12,8 +12,22 @@ import { Network } from '@capacitor/network'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { SplashScreen } from '@capacitor/splash-screen'
 
+/**
+ * Platform / environment detection.
+ *
+ * isNativePlatform() — true whenever the React bundle is running inside a
+ * Capacitor native shell (Android, iOS, Windows, etc.).  It is false in every
+ * web browser, including mobile browsers, PWAs and local dev servers.
+ *
+ * isBrowserPlatform — the inverse; true only in a real browser.
+ *
+ * Use isBrowserPlatform (not platform === 'android') everywhere you need to
+ * show or hide browser-only UI like "Get the App".  This way the check
+ * remains correct on every future native platform without code changes.
+ */
 export const isNative = Capacitor.isNativePlatform()
-export const platform = Capacitor.getPlatform() // 'android' | 'ios' | 'web'
+export const isBrowserPlatform = !isNative          // web browsers only
+export const platform = Capacitor.getPlatform()     // 'android' | 'ios' | 'web'
 export const isAndroid = platform === 'android'
 
 // ---------------------------------------------------------------------------
