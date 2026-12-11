@@ -20,19 +20,21 @@ android/app/build
 android/app/release
 android/local.properties
 
-# Large binary assets â€” APKs are hosted on S3, not committed
-*.apk
+# APK build outputs (not the release download)
 *.aab
 
 # Build log files
-*.txt
-build_out.txt
-g_err.txt
+build_log.txt
+sync_log.txt
+apk_build.txt
+release_build.txt
+final_build.txt
+gradle2.txt
+gradle_full.txt
+gradle_out.txt
 g_out.txt
-gradle*.txt
+g_err.txt
 sync_out.txt
 
-# APK downloads — hosted separately, not in git
-public/downloads/*.apk
+# APK in dist (generated, not committed)
 dist/downloads/
-
